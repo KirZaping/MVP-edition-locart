@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Base cohérente (light, palette neutre) */
+:root {
+  color-scheme: light;
+
+  /* Typo */
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Couleurs globales */
+  --bg: #ffffff;
+  --text: #0a0a0a;
+  --muted: rgba(10, 10, 10, 0.62);
+  --border: rgba(0, 0, 0, 0.10);
+  --surface: rgba(255, 255, 255, 0.9);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  /* On enlève le centrage global qui casse les layouts */
+  display: block;
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--text);
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Boutons génériques (ne casse pas tes classes Tailwind, juste un fallback propre) */
+button {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 0.65em 1.1em;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: inherit;
+
+  background: #fff;
+  color: var(--text);
+
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.05s ease;
+}
+button:hover {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+button:active {
+  transform: translateY(1px);
+}
+button:focus-visible {
+  outline: 2px solid rgba(0, 0, 0, 0.35);
+  outline-offset: 2px;
+}
